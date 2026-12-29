@@ -13,7 +13,6 @@ app/
   dart/        OpenDART 호출
   storage/     DB 저장·조회
   services/    수집·조회 기능
-  collector/   기존 dart.py (dart/로 나눠 옮긴 뒤 삭제 예정)
 tests/         테스트
 docs/          문서
 ```
