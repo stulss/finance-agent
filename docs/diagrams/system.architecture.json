@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "공시 질의응답 에이전트 시스템 구조",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1150,
+      600
+    ]
+  },
+  "components": [
+    {
+      "id": "dart",
+      "type": "external",
+      "label": "OpenDART",
+      "sublabel": "공시 API",
+      "pos": [
+        220,
+        30
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "collector",
+      "type": "backend",
+      "label": "수집 스크립트",
+      "sublabel": "미리 실행",
+      "pos": [
+        420,
+        30
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "공시 목록",
+      "pos": [
+        620,
+        30
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "user",
+      "type": "external",
+      "label": "사용자",
+      "sublabel": "질문",
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI",
+      "sublabel": "서버",
+      "pos": [
+        220,
+        260
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "classifier",
+      "type": "backend",
+      "label": "의도 분류기",
+      "sublabel": "직접 학습",
+      "pos": [
+        420,
+        260
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "tool",
+      "type": "backend",
+      "label": "조회 함수",
+      "sublabel": "Tool Calling",
+      "pos": [
+        620,
+        150
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "rag",
+      "type": "backend",
+      "label": "본문 검색",
+      "sublabel": "RAG",
+      "pos": [
+        620,
+        370
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "로컬 LLM",
+      "sublabel": "답변과 출처",
+      "pos": [
+        830,
+        260
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "vdb",
+      "type": "database",
+      "label": "벡터 DB",
+      "sublabel": "공시 본문",
+      "pos": [
+        620,
+        500
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "doc",
+      "type": "external",
+      "label": "OpenDART",
+      "sublabel": "공시 원문",
+      "pos": [
+        220,
+        500
+      ],
+      "size": [
+        138,
+        68
+      ]
+    },
+    {
+      "id": "indexer",
+      "type": "backend",
+      "label": "본문 색인",
+      "sublabel": "미리 실행",
+      "pos": [
+        420,
+        500
+      ],
+      "size": [
+        138,
+        68
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "dart",
+      "to": "collector"
+    },
+    {
+      "from": "collector",
+      "to": "db"
+    },
+    {
+      "from": "user",
+      "to": "api",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "classifier",
+      "variant": "emphasis"
+    },
+    {
+      "from": "classifier",
+      "to": "tool",
+      "label": "공시 조회"
+    },
+    {
+      "from": "classifier",
+      "to": "rag",
+      "label": "내용 검색"
+    },
+    {
+      "from": "classifier",
+      "to": "llm",
+      "label": "그 외"
+    },
+    {
+      "from": "db",
+      "to": "tool"
+    },
+    {
+      "from": "vdb",
+      "to": "rag"
+    },
+    {
+      "from": "tool",
+      "to": "llm"
+    },
+    {
+      "from": "rag",
+      "to": "llm"
+    },
+    {
+      "from": "doc",
+      "to": "indexer"
+    },
+    {
+      "from": "indexer",
+      "to": "vdb"
+    }
+  ]
+}
